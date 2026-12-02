@@ -41,7 +41,7 @@ pipeline {
                     sh 'sudo mysql -uroot -e "DROP DATABASE IF EXISTS zabbix;"'
                     sh 'sudo mysql -uroot -e "DROP USER \'zabbix\'@\'localhost\';"'
                     sh 'sudo mysql -uroot -e "CREATE DATABASE zabbix CHARACTER SET utf8 COLLATE utf8_bin;"'
-                    sh 'sudo mysql -uroot -e "CREATE USER \'zabbix\'@\'localhost\' IDENTIFIED BY \'password\';"'
+                    sh 'sudo mysql -uroot -e "CREATE USER \'zabbix\'@\'localhost\' IDENTIFIED BY \'YOUR_ZABBIX_DB_PASSWORD\';"'
                     sh 'sudo mysql -uroot -e "GRANT ALL PRIVILEGES ON zabbix.* TO \'zabbix\'@\'localhost\';"'
                     sh 'sudo mysql -uroot -e "FLUSH PRIVILEGES;"'
                 }
@@ -59,7 +59,7 @@ pipeline {
         stage('Configure Zabbix Server') {
             steps {
                 script {
-                    sh 'sudo sed -i "s/# DBPassword=/DBPassword=password/" /etc/zabbix/zabbix_server.conf'
+                    sh 'sudo sed -i "s/# DBPassword=/DBPassword=YOUR_ZABBIX_DB_PASSWORD/" /etc/zabbix/zabbix_server.conf'
                     sh 'sudo systemctl restart zabbix-server'
                 }
             }
