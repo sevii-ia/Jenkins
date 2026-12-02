@@ -42,7 +42,7 @@ pipeline {
                 withCredentials([file(credentialsId: 'aws-pem-file', variable: 'PEM_FILE')]) {
                     sh '''
                         ssh -i $PEM_FILE -o StrictHostKeyChecking=no $SSH_USER@$IP "sudo docker rm 18_E_LEARN2 --force || true"
-                        ssh -i $PEM_FILE -o StrictHostKeyChecking=no $SSH_USER@$IP "sudo docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=Qwerty-1' \
+                        ssh -i $PEM_FILE -o StrictHostKeyChecking=no $SSH_USER@$IP "sudo docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=YOUR_MSSQL_SA_PASSWORD' \
                             -p 1433:1433 --name 18_E_LEARN2 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest"
                     '''
                 }
